@@ -1,0 +1,1 @@
+{"version":3,"file":"transfer-course.dto.js","sourceRoot":"","sources":["../../../src/courses/dto/transfer-course.dto.ts"],"names":[],"mappings":";;;;;;;;;;;;AAAA,6CAA8C;AAC9C,qDAAyC;AAEzC,MAAa,iBAAiB;IAM5B,aAAa,CAAS;CACvB;AAPD,8CAOC;AADC;IALC,IAAA,qBAAW,EAAC;QACX,WAAW,EAAE,4CAA4C;QACzD,MAAM,EAAE,MAAM;KACf,CAAC;IACD,IAAA,wBAAM,GAAE;;wDACa"}
