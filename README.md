@@ -16,7 +16,7 @@ EduSphere is a role-based REST API for an online learning platform. It uses Nest
    npm install
    ```
 
-2. Create a PostgreSQL database, then copy `.env.example` to `.env` and set the database credentials and a JWT secret of at least 32 characters. SMTP settings are optional for local development; configure them to deliver email through an SMTP sandbox or mail provider.
+2. Create a PostgreSQL database, then copy `backend/.env.example` to `.env` and set the database credentials and a JWT secret of at least 32 characters. SMTP settings are optional for local development; configure them to deliver email through an SMTP sandbox or mail provider.
 
 3. Build the schema from the versioned migrations:
 
@@ -40,7 +40,7 @@ The API listens at `http://localhost:3000/api`. Interactive Swagger documentatio
 
 ## Configuration
 
-Configuration is loaded from `.env` through `@nestjs/config` and validated at startup with Joi. `.env.example` lists the supported settings. Do not commit `.env` or real credentials.
+Configuration is loaded from `.env` through `@nestjs/config` and validated at startup with Joi. `backend/.env.example` lists the supported settings. Do not commit `.env` or real credentials.
 
 | Variable | Purpose |
 | --- | --- |
@@ -68,7 +68,7 @@ Protected routes require `Authorization: Bearer <token>`. The roles are `ADMIN`,
 - DTO validation and a consistent HTTP error format.
 - PostgreSQL relations, migrations, and transactional enrollment and grading workflows with row locks.
 - Request ID and request logging middleware; role and current-user decorators; timing, response, and audit interceptors.
-- SMTP email notifications using HTML templates in `src/mail/templates`.
+- SMTP email notifications using HTML templates in `backend/src/mail/templates`.
 - Audit records include the actor, entity, old and new values, request IP, and timestamp.
 
 ## Commands
