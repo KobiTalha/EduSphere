@@ -276,8 +276,7 @@ export class AdminService {
   }
 
   async updateInstructor(id: string, dto: UpdateProfileDto) {
-    const user = await this.findInstructor(id);
-    try {
+  await this.findInstructor(id);    try {
       const updated = await this.usersService.updateProfile(id, dto);
       return updated;
     } catch (error) {
