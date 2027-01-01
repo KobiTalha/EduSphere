@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import helmet from 'helmet';
 
 import {
   SwaggerModule,
@@ -10,6 +11,13 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Apply HTTP security headers.
+  app.use(
+    helmet({
+      contentSecurityPolicy: false,
+    }),
+  );
 
   // Global API prefix.
   app.setGlobalPrefix('api');
@@ -26,7 +34,16 @@ async function bootstrap() {
     }),
   );
 
-  app.enableCors();
+  const corsOrigins = (process.env.CORS_ORIGINS ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  if (corsOrigins.length === 0) {
+    throw new Error(
+      'CORS_ORIGINS must contain at least one allowed origin',
+    );
+  }
+  app.enableCors({ origin: corsOrigins });
 
   // Swagger configuration.
   const swaggerConfig = new DocumentBuilder()
@@ -90,4 +107,4 @@ async function bootstrap() {
   );
 }
 
-bootstrap();
+void bootstrap();

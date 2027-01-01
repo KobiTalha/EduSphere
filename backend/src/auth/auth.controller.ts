@@ -2,7 +2,9 @@ import {
   Controller,
   Post,
   Body,
+  UseGuards,
 } from '@nestjs/common';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import {
   ApiTags,
 } from '@nestjs/swagger';
@@ -14,6 +16,7 @@ import { Public } from '../common/decorators/public.decorator';
 
 @ApiTags('Authentication')
 @Controller('auth')
+@UseGuards(ThrottlerGuard)
 export class AuthController {
   constructor(
     private readonly authService: AuthService,

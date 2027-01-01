@@ -25,6 +25,8 @@ export const envValidationSchema = Joi.object({
 
   JWT_EXPIRES_IN: Joi.string().default('15m'),
 
+  CORS_ORIGINS: Joi.string().required(),
+
   MAIL_HOST: Joi.string().allow('').default(''),
 
   MAIL_PORT: Joi.number().default(587),
@@ -37,7 +39,10 @@ export const envValidationSchema = Joi.object({
 
   ADMIN_NAME: Joi.string().max(120).allow('').optional(),
 
-  ADMIN_EMAIL: Joi.string().email().allow('').optional(),
+  ADMIN_EMAIL: Joi.string()
+    .email({ tlds: { allow: false } })
+    .allow('')
+    .optional(),
 
   ADMIN_PASSWORD: Joi.string().max(72).allow('').optional(),
 });

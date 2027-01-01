@@ -39,7 +39,10 @@ import { NotificationsModule } from '../notifications/notifications.module';
         secret: configService.get<string>('JWT_SECRET'),
 
         signOptions: {
-          expiresIn: '15m',
+          expiresIn: configService.get<string>(
+            'JWT_EXPIRES_IN',
+            '15m',
+          ) as any,
         },
       }),
     }),

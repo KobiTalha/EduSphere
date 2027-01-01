@@ -54,4 +54,7 @@ async function seedAdmin() {
   }
 }
 
-seedAdmin();
+seedAdmin().catch((error) => {
+  console.error('Admin seeding failed:', error);
+  process.exit(1);
+});

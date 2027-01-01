@@ -17,7 +17,7 @@ export class LoginDto {
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim().toLowerCase() : value,
   )
-  @IsEmail()
+  @IsEmail({ require_tld: false })
   @MaxLength(254)
   email: string;
 
