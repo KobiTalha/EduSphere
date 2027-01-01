@@ -8,6 +8,7 @@ import {
 import { Reflector } from '@nestjs/core';
 
 import { ROLES_KEY } from '../decorators/roles.decorator';
+import { IS_OPTIONAL_AUTH_KEY } from '../decorators/optional-auth.decorator';
 import { UserRole } from '../enums/user-role.enum';
 
 @Injectable()
@@ -33,6 +34,15 @@ export class RolesGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
 
     const user = request.user;
+
+    const isOptional = this.reflector.getAllAndOverride<boolean>(
+      IS_OPTIONAL_AUTH_KEY,
+      [context.getHandler(), context.getClass()],
+    );
+
+    if (!user && isOptional) {
+      return true;
+    }
 
     if (!user || !requiredRoles.includes(user.role)) {
       throw new ForbiddenException(
