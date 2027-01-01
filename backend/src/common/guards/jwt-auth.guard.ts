@@ -7,6 +7,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { Reflector } from '@nestjs/core';
 
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
+import { IS_OPTIONAL_AUTH_KEY } from '../decorators/optional-auth.decorator';
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {
@@ -27,6 +28,21 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 
     if (isPublic) {
       return true;
+    }
+
+    const isOptional = this.reflector.getAllAndOverride<boolean>(
+      IS_OPTIONAL_AUTH_KEY,
+      [
+        context.getHandler(),
+        context.getClass(),
+      ],
+    );
+
+    if (isOptional) {
+      const request = context.switchToHttp().getRequest<{ headers?: { authorization?: string } }>();
+      if (!request?.headers?.authorization) {
+        return true;
+      }
     }
 
     return super.canActivate(context);
