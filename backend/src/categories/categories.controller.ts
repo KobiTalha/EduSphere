@@ -22,6 +22,7 @@ import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 
 import { Roles } from '../common/decorators/roles.decorator';
+import { OptionalAuth } from '../common/decorators/optional-auth.decorator';
 import { UserRole } from '../common/enums/user-role.enum';
 
 
@@ -33,7 +34,8 @@ export class CategoriesController {
     private readonly categoriesService: CategoriesService,
   ) {}
 
-  // Any authenticated user can view categories.
+  // Public or authenticated users can view categories for catalogue browsing.
+  @OptionalAuth()
   @ApiQuery({ name: 'page', required: false, type: Number, minimum: 1 })
   @ApiQuery({ name: 'limit', required: false, type: Number, minimum: 1, maximum: 100 })
   @Get()
@@ -44,7 +46,8 @@ export class CategoriesController {
     return this.categoriesService.findAll(Number(page), Number(limit));
   }
 
-  // Any authenticated user can view a category.
+  // Public or authenticated users can view a category.
+  @OptionalAuth()
   @Get(':id')
   findOne(
     @Param('id', ParseUUIDPipe) id: string,
